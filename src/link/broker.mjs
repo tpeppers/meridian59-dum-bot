@@ -103,7 +103,7 @@ export class Broker {
     try {
       r = await fetch(`${this.url}/`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', 'x-m59-caller': ([process.env.M59_CALLER, 'dum'].filter(Boolean).join('>') + (process.env.CLAUDECODE === '1' ? ' (claude-env)' : '')).slice(0, 80) },
         body,
         // A PER-CALL OVERRIDE, AND ONLY UPWARDS. The harness's calls are not all the same
         // kind of thing: most answer out of the broker's own memory in milliseconds,
